@@ -99,6 +99,65 @@ ultra-1-2-qemu10.rom这个文件请用winscp等软件传输到/usr/share/kvm/ �
 
 ③、合并了新的ultra-1-2-qemu10.rom你直接用就是
 
+④、因上游qemu代码目前对ultra1、2、3代代码判断不全，可能这些处理器支持不好，只有等qemu更新了。
+
+[docs/igd-assign.txt](https://github.com/qemu/qemu/blob/master/docs/igd-assign.txt)
+
+[hw/vfio/igd.c](https://github.com/qemu/qemu/blob/master/hw/vfio/igd.c)
+```
+目前qemu 11.2.0也只是这个代码判断intel核显代数，对ultra1 2 3代判断都不全
+static int igd_graphics_ver(VFIOPCIDevice *vdev)
+{
+    /*
+     * Device IDs for Broxton/Apollo Lake are 0x0a84, 0x1a84, 0x1a85, 0x5a84
+     * and 0x5a85, match bit 11:1 here
+     * Prefix 0x0a is taken by Haswell, this rule should be matched first.
+     */
+    if ((vdev->device_id & 0xffe) == 0xa84) {
+        return 900;
+    }
+
+    switch (vdev->device_id & 0xff00) {
+    case 0x0100:    /* SandyBridge, IvyBridge */
+        return 600;
+    case 0x0400:    /* Haswell */
+    case 0x0a00:    /* Haswell */
+    case 0x0c00:    /* Haswell */
+    case 0x0d00:    /* Haswell */
+    case 0x0f00:    /* Valleyview/Bay Trail */
+        return 700;
+    case 0x1600:    /* Broadwell */
+    case 0x2200:    /* Cherryview */
+        return 800;
+    case 0x1900:    /* Skylake */
+    case 0x3100:    /* Gemini Lake */
+    case 0x5900:    /* Kaby Lake */
+    case 0x3e00:    /* Coffee Lake */
+    case 0x9B00:    /* Comet Lake */
+        return 900;
+    case 0x8A00:    /* Ice Lake */
+    case 0x4500:    /* Elkhart Lake */
+    case 0x4E00:    /* Jasper Lake */
+        return 1100;
+    case 0x9A00:    /* Tiger Lake */
+    case 0x4C00:    /* Rocket Lake */
+    case 0x4600:    /* Alder Lake */
+    case 0xA700:    /* Raptor Lake */
+        return 1200;
+    case 0x7D00:    /* Meteor Lake / Arrow Lake */
+    case 0xB600:    /* Arrow Lake */
+        return 1270;
+    }
+
+    /*
+     * Unfortunately, Intel changes it's specification quite often. This makes
+     * it impossible to use a suitable default value for unknown devices.
+     * Return -1 for not applying any generation-specific quirks.
+     */
+    return -1;
+}
+```
+
 2.4、IntelGopDriver.efi如何得来
 
 ①、用ubu提取物理bios的IntelGopDriver.efi
@@ -116,6 +175,20 @@ UBU 1.79.17下载地址：https://pan.baidu.com/s/1pD7NqJoOThQawJw59NyTHQ 提取
 ①、到你机器的官网去下载
 
 ②、用AMI bios（ami固件）提取工具 直接提取
+
+2.6 如何稳定使用
+
+①、设置物理机bios核显建议为64m,最大只能320M（配合x-igd-gms=0x10参数使用）
+
+②、设置虚拟机类型为linux，这个很重要！从而避免虚拟机跑着跑着内部错误。
+
+③、参数x-igd-gms=0x2改为0x8 或者 0x10，最大只能0x10，qemu9版本以下超过就要报错 Unsupported IGD GMS value 0x11，最新的qemu9版本不作限制了，可以到0xf0也就是5120M 5G核显了 对应 源码if (gms < 0xf0) {return gms * 32 * MiB;}
+
+④、args: -cpu host,host-phys-bits=true,guest-phys-bits=39 如果你的物理机的bits只有39，设置guest-phys-bits=39参数可以解决 warning: vfio_container_dma_map(0x55fab36ce610, 0x380010000000, 0x108000, 0x7fd336000000) = -22 (Invalid argument) 这种警告问题，从而避免虚拟机跑着跑着内部错误（尤其是机型设置为win10 win11后内部错误频繁）
+
+```echo $(( ((0x$(cat /sys/devices/virtual/iommu/dmar0/intel-iommu/cap) & 0x3F0000) >> 16) + 1 )) ```
+
+可以查询你的iommu寻址位数是不是39。QEMU docs/igd-assign.txt.
 
 ## Star History
 
