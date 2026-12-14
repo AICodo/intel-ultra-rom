@@ -101,9 +101,9 @@ ultra-1-2-qemu10.rom这个文件请用winscp等软件传输到/usr/share/kvm/ �
 
 ④、因上游qemu代码目前对ultra1、2、3代代码判断不全，可能这些处理器支持不好，只有等qemu更新了。
 
-[docs/igd-assign.txt](https://github.com/qemu/qemu/blob/master/docs/igd-assign.txt)
+qemu [docs/igd-assign.txt](https://github.com/qemu/qemu/blob/master/docs/igd-assign.txt)
 
-[hw/vfio/igd.c](https://github.com/qemu/qemu/blob/master/hw/vfio/igd.c)
+qemu [hw/vfio/igd.c](https://github.com/qemu/qemu/blob/master/hw/vfio/igd.c)
 ```
 目前qemu 11.2.0也只是这个代码判断intel核显代数，对ultra1 2 3代判断都不全
 static int igd_graphics_ver(VFIOPCIDevice *vdev)
@@ -188,7 +188,7 @@ UBU 1.79.17下载地址：https://pan.baidu.com/s/1pD7NqJoOThQawJw59NyTHQ 提取
 
 ```echo $(( ((0x$(cat /sys/devices/virtual/iommu/dmar0/intel-iommu/cap) & 0x3F0000) >> 16) + 1 )) ```
 
-可以查询你的iommu寻址位数是不是39。QEMU docs/igd-assign.txt.
+可以查询你的iommu寻址位数是不是39。qemu [docs/igd-assign.txt](https://github.com/qemu/qemu/blob/master/docs/igd-assign.txt)
 
 ## Star History
 
