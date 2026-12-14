@@ -184,7 +184,7 @@ UBU 1.79.17下载地址：https://pan.baidu.com/s/1pD7NqJoOThQawJw59NyTHQ 提取
 
 ③、参数x-igd-gms=0x2改为0x8 或者 0x10，最大只能0x10，qemu9版本以下超过就要报错 Unsupported IGD GMS value 0x11，最新的qemu9版本不作限制了，可以到0xf0也就是5120M 5G核显了 对应 源码if (gms < 0xf0) {return gms * 32 * MiB;}
 
-④、args: -cpu host,host-phys-bits=true,guest-phys-bits=39 如果你的物理机的bits只有39，设置guest-phys-bits=39参数可以解决 warning: vfio_container_dma_map(0x55fab36ce610, 0x380010000000, 0x108000, 0x7fd336000000) = -22 (Invalid argument) 这种警告问题，从而避免虚拟机跑着跑着内部错误（尤其是机型设置为win10 win11后内部错误频繁）
+④、args: -cpu host,host-phys-bits=true,guest-phys-bits=39 如果你的物理机的bits只有39，设置guest-phys-bits=39参数可以解决 warning: vfio_container_dma_map(0x55fab36ce610, 0x380010000000, 0x108000, 0x7fd336000000) = -22 (Invalid argument) 这种警告问题，从而彻底避免虚拟机跑着跑着内部错误（尤其是机型设置为win10 win11后内部错误频繁）
 
 ```echo $(( ((0x$(cat /sys/devices/virtual/iommu/dmar0/intel-iommu/cap) & 0x3F0000) >> 16) + 1 )) ```
 
