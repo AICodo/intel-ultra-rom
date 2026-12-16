@@ -55,7 +55,7 @@ update-initramfs -u -k all
 
 reboot
 
-④、新建win虚拟机并修改虚拟机参数（nano /etc/pve/qemu-server/100.conf ）为类似下面：
+④、新建win虚拟机并修改虚拟机参数（nano /etc/pve/qemu-server/100.conf ）为类似下面（i440fx机型）：
 
 args: -set device.hostpci0.addr=02.0 -set device.hostpci0.x-igd-gms=0x2 -set device.hostpci0.x-igd-opregion=on -set device.hostpci0.x-igd-legacy-mode=on
 
@@ -78,6 +78,14 @@ machine: pc-i440fx-10.0
 ultra-1-2-qemu10.rom这个文件请用winscp等软件传输到/usr/share/kvm/ 目录下
 
 当然unraid也可以使用ultra-1-2-qemu10.rom
+
+！！qemu10及以上可以使用精简参数（i440fx机型，默认qemu就有开机画面）：
+
+args: -set device.hostpci0.romfile=ultra-1-2-qemu10.rom -set device.hostpci0.addr=02.0 -set device.hostpci0.x-igd-lpc=on
+
+！！qemu10及以上可以使用精简参数（q35机型，不用修改版的qemu开机没bios画面）：
+
+args: -set device.hostpci0.romfile=ultra-1-2-qemu10.rom -set device.hostpci0.bus=pcie.0 -set device.hostpci0.addr=0x02.0 -set device.hostpci0.x-igd-lpc=on
 
 参数解释Parameter Explanation：
 
