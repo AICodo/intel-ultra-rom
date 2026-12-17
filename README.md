@@ -1,9 +1,9 @@
 # intel-ultra-rom
-build ROM files for Intel Ultra 1th-2th Gen iGPU passthrough in PVE VMs（intel ultra 1-2代pve虚拟机核显直通使用rom）use source https://github.com/tomitamoeko/VfioIgdPkg
+build ROM files for Intel Ultra 1th-3th Gen iGPU passthrough in PVE VMs（intel ultra 1-3代pve虚拟机核显直通使用rom）use source https://github.com/tomitamoeko/VfioIgdPkg
 
 intel 6-14代pve虚拟机核显直通请使用 intel6-14rom
 
-intel ultra 1-2代pve虚拟机核显直通使用rom 使用说明，只支持qemu 10及以上（不支持qemu 7 8 9）
+intel ultra 1-3代pve虚拟机核显直通使用rom 使用说明，只支持qemu 10及以上（不支持qemu 7 8 9）
 
 dpkg -l|grep kvm 运行这个命名，查看qemu版本，下面的10.0.2-1代表qemu 10 
 
@@ -14,7 +14,7 @@ ii pve-qemu-kvm             10.0.2-4              amd64    Full virtualization o
 
 一、关于虚拟机机型设置：
 
-intel核显直通ultra 1-2代统一使用ovmf+i440fx机型（i440fx至少10.0以上到最新都可以），当然也支持ovmf+q35
+intel核显直通ultra 1-3代统一使用ovmf+i440fx机型（i440fx至少10.0以上到最新都可以），当然也支持ovmf+q35
 
 二、关于编译源码：
 
